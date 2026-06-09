@@ -1,0 +1,59 @@
+# ==========================================================
+#  Video Restaurador - .gitignore
+#  No subir videos, audios, modelos ni archivos generados.
+# ==========================================================
+
+# --- Carpetas de trabajo (videos de entrada/salida y temporales) ---
+input/*
+output/*
+samples/*
+temp/*
+reports/*
+# ...pero conservar la estructura de carpetas:
+!**/.gitkeep
+
+# --- Media por extensión (por si quedan sueltos en cualquier lado) ---
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mpeg
+*.mpg
+*.wmv
+*.m4v
+*.webm
+*.wav
+*.mp3
+*.aac
+*.m4a
+
+# --- Salidas generadas ---
+*.srt
+*.cube
+*_analysis.json
+*_color.json
+
+# --- Modelos descargados (se bajan en la build de Docker) ---
+app/models/
+/opt/
+*.onnx
+*.onnx.json
+*.caffemodel
+*.bin
+*.pt
+*.pth
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- Sistema / editores ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

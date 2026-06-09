@@ -1,0 +1,17 @@
+services:
+  restaurador:
+    build: .
+    volumes:
+      - ./input:/data/input
+      - ./output:/data/output
+      - ./reports:/data/reports
+      - ./samples:/data/samples
+      - ./temp:/data/temp
+    environment:
+      - PYTHONUNBUFFERED=1
+      # Variables inocuas sin GPU; habilitan Vulkan/NVIDIA cuando se corre con
+      # GPU (para --upscale ai). Pasá la GPU con:  docker compose run --gpus all ...
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    stdin_open: true
+    tty: true
